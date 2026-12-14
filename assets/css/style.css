@@ -68,12 +68,46 @@ header {
 }
 
 .nav-contact {
-  /* From https://css.glass */
   background: rgba(227, 224, 217, 0.23);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(3.9px);
   -webkit-backdrop-filter: blur(3.9px);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(215, 207, 208, 0.15) 40%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(215, 207, 208, 0.25) 60%,
+    transparent 75%
+  );
+
+  transform: translateX(-130%);
+  animation: reflexo-contato 6s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes reflexo-contato {
+  0%,
+  20% {
+    transform: translateX(-130%);
+  }
+
+  52%,
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 /* ==================
@@ -184,41 +218,94 @@ header {
   border-top: 4px solid #eee8e9;
 }
 
-.sobre-imagem img {
-  display: block;
-  width: 100%;
-  max-width: 350px;
-  height: auto;
-
-  border-radius: 6px;
-
-  position: relative;
-  z-index: 1;
-}
-
 .sobre-imagem {
   position: relative;
   width: fit-content;
 }
 
+.sobre-imagem img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+/* moldura */
 .sobre-imagem::before {
   content: "";
   position: absolute;
-
   top: -20px;
   left: 25px;
-
   width: 100%;
   height: 100%;
-
   border: 2px solid transparent;
   border-radius: 6px;
 
   background:
-    linear-gradient(#403d3d, #403d3d) padding-box,
-    linear-gradient(135deg, #eee8e9, #8f8185) border-box;
+    linear-gradient(#424040, #424040) padding-box,
+    linear-gradient(
+        135deg,
+        #f8f1f2 0%,
+        #d6a5ad 25%,
+        #fff5e8 50%,
+        #a77c89 75%,
+        #f8f1f2 100%
+      )
+      border-box;
 
+  background-size:
+    100% 100%,
+    300% 300%;
+  animation: brilho-moldura 8s ease-in-out infinite;
+  background-position:
+    0 0,
+    0% 50%;
+
+  animation: brilho-moldura 8s ease-in-out infinite;
+  z-index: 1;
   pointer-events: none;
+}
+
+/* brilho suave atrás da moldura */
+.sobre-imagem::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 25px;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(238, 232, 233, 0.18),
+    rgba(143, 129, 133, 0.12)
+  );
+
+  filter: blur(12px);
+  opacity: 0.65;
+  z-index: 0;
+  pointer-events: none;
+
+  animation: brilho-glow 8s ease-in-out infinite;
+}
+
+@keyframes brilho-moldura {
+  0%,
+  100% {
+    background-position:
+      0 0,
+      0% 50%;
+  }
+
+  50% {
+    background-position:
+      0 0,
+      100% 50%;
+  }
 }
 
 .sobre-conteudo {
@@ -244,6 +331,41 @@ header {
 
 .sobre-conteudo p + p {
   margin-top: 24px;
+}
+
+.sobre-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 36px;
+  padding-bottom: 8px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #eee8e9;
+  text-decoration: none;
+  border-bottom: 1px solid #a99a9d;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.sobre-cta span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.sobre-cta:hover {
+  color: #d7b5be;
+  border-color: #d7b5be;
+}
+
+.sobre-cta:hover span {
+  transform: translate(3px, -3px);
 }
 
 /* =========================
@@ -278,8 +400,9 @@ header {
 .portfolio-onda-inferior {
   bottom: 0;
   left: 0;
-  width: 450px;
-  max-width: 45%;
+  width: 700px;
+  max-width: 65%;
+  height: auto;
 
   animation: flutuar-onda 16s ease-in-out infinite alternate-reverse;
 }
@@ -321,15 +444,45 @@ header {
 
 .portfolio-intro h3 {
   font-family: "DM Serif Display", serif;
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 400;
   color: #5f5959;
   margin-bottom: 8px;
+
+  background: linear-gradient(
+    110deg,
+    #5f5959 0%,
+    #5f5959 35%,
+    #b58c98 45%,
+    #f1d7cf 50%,
+    #b58c98 55%,
+    #5f5959 65%,
+    #5f5959 100%
+  );
+
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes brilho-texto {
+  0%,
+  15% {
+    background-position: 100% 50%;
+  }
+
+  65%,
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .portfolio-intro p {
   font-family: "Manrope", sans-serif;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 400;
   color: #827a7a;
 }
@@ -389,13 +542,14 @@ header {
   }
 }
 
-.portfolio-intro.animar h3,
-.portfolio-intro.animar p {
-  animation: entrada-portfolio 1.2s ease-out both;
+.portfolio-intro.animar h3 {
+  animation:
+    entrada-portfolio 1.2s ease-out both,
+    brilho-texto 8s ease-in-out 1.2s infinite;
 }
 
 .portfolio-intro.animar p {
-  animation-delay: 0.2s;
+  animation: entrada-portfolio 1.2s ease-out 0.2s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,6 +557,50 @@ header {
   .portfolio-intro.animar p {
     animation: none;
   }
+}
+
+.portfolio-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+.portfolio-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  padding: 18px 32px;
+
+  background-color: #625759;
+  color: #ffffff;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.portfolio-cta-link:hover {
+  background-color: #75666a;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(66, 64, 64, 0.18);
+}
+
+.sobre-cta:focus-visible,
+.portfolio-cta-link:focus-visible {
+  outline: 2px solid #b58c98;
+  outline-offset: 5px;
 }
 
 /* =========================
@@ -560,5 +758,45 @@ header {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-onda {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-contact::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sobre-cta {
+    margin-top: 28px;
+    font-size: 14px;
+  }
+
+  .portfolio-cta {
+    margin-top: 60px;
+  }
+
+  .portfolio-cta-link {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 16px 20px;
+    font-size: 14px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre-cta,
+  .sobre-cta span,
+  .portfolio-cta-link {
+    transition: none;
+  }
+
+  .sobre-cta:hover span,
+  .portfolio-cta-link:hover {
+    transform: none;
   }
 }
